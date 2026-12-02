@@ -3,13 +3,28 @@
 title: JASRI 産学総合支援室
 description: SPring-8の産業利用を支援するページです。産業利用報告会などのイベント情報も掲載
 
-# 公開URL は https://info.jasri.jp/general-support/ 。
-# info.jasri.jp は GitHub の組織 jasri-jp の組織サイト（jasri-jp.github.io リポジトリ）に付けた独自ドメインで、
-# 組織の各リポジトリのサイトは https://info.jasri.jp/<リポジトリ名>/ で公開される。
-# url + baseurl は canonical や og:url に使う。
-url: "https://info.jasri.jp"
-# リポジトリ名と同じにする（試験公開の https://jasri-jp.github.io/general-support/ でも同じ）。
+# 公開URL は https://jasri-jp.github.io/general-support/ 。
+# url + baseurl は canonical・og:url・sitemap.xml に使う。実際に公開しているアドレスと必ずそろえる
+# （違うと Google が別のアドレスを正規とみなし、検索に載らない）。
+url: "https://jasri-jp.github.io"
+# リポジトリ名と同じにする。
 baseurl: "/general-support"
+
+# sitemap.xml をビルドのたびに自動で作る（GitHub Pages が標準で対応しているプラグイン）。
+# Google Search Console にはこの sitemap.xml を送信してある。
+plugins:
+  - jekyll-sitemap
+
+# sitemap.xml に載せないもの
+defaults:
+  - scope:
+      path: "new"   # 旧版トップ（/new/）から現在のページへ転送するだけのページ
+    values:
+      sitemap: false
+  - scope:
+      path: "google900d27b5166db347.html"   # Google Search Console の所有権確認ファイル（消さない）
+    values:
+      sitemap: false
 
 # まだ移行していないページ・フォームへのリンク先（現行サーバー）。
 # 旧 URL の support.spring8.or.jp（現行サーバー）はそのまま動かし、転送には切り替えない。

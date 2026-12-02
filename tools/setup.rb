@@ -8,6 +8,7 @@ require 'rubygems/gem_runner'
 
 GEMS = %w[
   jekyll:3.10.0
+  jekyll-sitemap:1.4.0
   liquid:4.0.4
   kramdown:2.5.1
   kramdown-parser-gfm:1.1.0

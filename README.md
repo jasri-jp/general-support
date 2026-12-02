@@ -1,7 +1,7 @@
-# info.jasri.jp/general-support（旧 support.spring8.or.jp）
+# general-support（旧 support.spring8.or.jp）
 
 JASRI 産学総合支援室のサイト（SPring-8 の産業利用支援）のソースです。
-公開 URL は https://info.jasri.jp/general-support/ です。旧 URL の support.spring8.or.jp（現行サーバー）はそのまま動かし、まだ移していないページ・フォームはそちらへリンクします。
+公開 URL は https://jasri-jp.github.io/general-support/ です。旧 URL の support.spring8.or.jp（現行サーバー）はそのまま動かし、まだ移していないページ・フォームはそちらへリンクします。
 Jekyll で作っていて、GitHub の組織 jasri-jp のリポジトリ https://github.com/jasri-jp/general-support から GitHub Pages で公開します。
 現行サイト（PHP）から、見た目と URL を変えずに移しています。
 
@@ -12,8 +12,8 @@ README.md                     この説明
 pixi.toml, pixi.lock          手元で立ち上げるための設定（pixi run setup / serve / serve-lan / build / drive-table）
 tools/                        立ち上げ用のスクリプトと、配布ファイルの対応表を作るスクリプト（drive_table.rb）
 Gemfile                       Ruby（Bundler）で立ち上げる場合の設定
-docs/                         ← サイト本体。この中がそのまま https://info.jasri.jp/general-support/ になる
-  _config.yml                 サイト設定（url, baseurl, legacy_url）
+docs/                         ← サイト本体。この中がそのまま https://jasri-jp.github.io/general-support/ になる
+  _config.yml                 サイト設定（url, baseurl, legacy_url, sitemap.xml の設定）
   _layouts/top.html           トップ系（Bootstrap）のレイアウト  ← 現行の header/footer の include に相当
   _layouts/legacy.html        BL系（旧デザイン）のレイアウト
   _layouts/redirect.html      旧URLから新URLへ転送するだけのページ
@@ -144,30 +144,18 @@ docker run --rm -p 4000:4000 -v "$PWD/docs":/srv/jekyll jekyll/jekyll:3.8 jekyll
 
 ## 公開（GitHub Pages）
 
-GitHub の組織 [jasri-jp](https://github.com/jasri-jp) の `general-support` リポジトリで公開する。
+GitHub の組織 [jasri-jp](https://github.com/jasri-jp) の `general-support` リポジトリで、`https://jasri-jp.github.io/general-support/` に公開している。
 
-- jasri-jp の組織サイト（`jasri-jp.github.io` リポジトリ）に独自ドメイン `info.jasri.jp` を付ける。
-  組織サイトに独自ドメインを付けると、組織のほかのリポジトリの GitHub Pages は自動的に `https://info.jasri.jp/<リポジトリ名>/` で公開される。
-  このサイトは `https://info.jasri.jp/general-support/` になる（`docs/_config.yml` の `baseurl` が `/general-support`）。
-- DNS の申請は `info.jasri.jp` の1回だけ。jasri-jp には、ほかの静的サイト（マニュアル・装置案内・イベントページなど、ログインのいらない公開情報）も
-  1サイト＝1リポジトリで追加でき、`https://info.jasri.jp/<リポジトリ名>/` で公開される。組織のドメイン認証・2段階認証の設定は全サイトに効く。
+- Settings → Pages で「Deploy from a branch」→ `main` / `/docs`。`main` に push すると数分で反映される。
+- 現行サーバー（support.spring8.or.jp）はそのまま動かし、旧 URL からの転送はしない。
+  `docs/_config.yml` の `legacy_url` は現行サーバーのまま。まだ移していないフォームなどは現行サーバーへリンクされる。
+- レイアウトを使うページには `<link rel="canonical">` を書いている。アドレスは `docs/_config.yml` の `url` + `baseurl` から作るので、
+  公開するアドレスを変えるときは `url` も必ず合わせる（違うと Google が別のアドレスを正規とみなし、検索に載らない）。
 
-### 試験公開（github.io）
+### Google 検索（Search Console）
 
-1. `jasri-jp` に `general-support` リポジトリを作り、このフォルダの中身を push する。
-2. Settings → Pages で「Deploy from a branch」→ `main` / `/docs` を選ぶ。
-3. 組織サイトに独自ドメインを付ける前は `https://jasri-jp.github.io/general-support/` で表示される（`baseurl` はそのままでよい）。
-
-### 本番（info.jasri.jp/general-support）
-
-新しい URL で公開する。現行サーバー（support.spring8.or.jp）はそのまま動かし、旧 URL からの転送はしない。
-
-1. 組織の Settings → Pages → Add a domain で `jasri.jp` を登録し、表示された TXT レコード（`_github-pages-challenge-jasri-jp.jasri.jp`）を DNS に追加して Verify する。
-   登録しておくと、ほかのアカウントが `*.jasri.jp` の名前を GitHub Pages に設定できなくなる。
-2. DNS 管理者に `info.jasri.jp` の CNAME を `jasri-jp.github.io` に設定してもらう。
-3. 組織サイト（`jasri-jp.github.io` リポジトリ。サイトの一覧ページ）を公開し、Custom domain に `info.jasri.jp` を設定する。
-   これで `https://jasri-jp.github.io/general-support/` は `https://info.jasri.jp/general-support/` に変わる（このリポジトリ側の設定は不要）。
-4. 証明書が発行されたら、組織サイトで「Enforce HTTPS」を有効にする。
-5. `docs/_config.yml` の `legacy_url` は現行サーバーのまま。まだ移していないフォームなどは現行サーバーへリンクされる。
-
-全ページには `<link rel="canonical">` で新しい URL を書いている（レイアウトを使うページ）。検索結果は順に新しい URL に置き換わる。
+- Google Search Console に `https://jasri-jp.github.io/general-support/`（URL プレフィックス）を登録してある。
+- `docs/google900d27b5166db347.html` は所有権の確認ファイル。消すと確認が外れるので消さない。
+- `sitemap.xml` はプラグイン jekyll-sitemap がビルドのたびに自動で作る（`https://jasri-jp.github.io/general-support/sitemap.xml`）。
+  ページを足しても手で直す必要はない。載せたくないページは、front matter に `sitemap: false` を書くか、`_config.yml` の `defaults` に足す。
+- jekyll-sitemap を足したので、手元で立ち上げている人は `pixi run setup` をもう一度実行する。
