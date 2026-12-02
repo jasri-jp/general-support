@@ -1,21 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/contact_email.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/drive_url.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/legacy/footer-en.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/legacy/footer-ja.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/legacy/sidebar/haxpes.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/legacy/sidebar/xafs-en.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/legacy/sidebar/xafs-ja.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/legacy/style.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/link.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/top/footer.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/top/head.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/top/header.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_includes/top/scripts.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_layouts/legacy.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_layouts/redirect.html</loc></url>
-  <url><loc>https://jasri-jp.github.io/general-support/_layouts/top.html</loc></url>
   <url><loc>https://jasri-jp.github.io/general-support/BL/bl14b2/</loc></url>
   <url><loc>https://jasri-jp.github.io/general-support/BL/bl14b2/xafs/auto_pellet/example.html</loc></url>
   <url><loc>https://jasri-jp.github.io/general-support/BL/bl14b2/xafs/auto_pellet/history.html</loc></url>
