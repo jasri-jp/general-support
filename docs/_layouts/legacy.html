@@ -2,6 +2,7 @@
   旧デザイン（BL系ページ）のレイアウト。現行の header3.php 等の include を置き換えたもの。
   front matter:
     title   : ページタイトル
+    description : 検索結果に出る説明文（なければ出さない）
     lang    : ja / en（既定 ja）
     sidebar : 左メニューの include ファイル（例: legacy/sidebar/xafs-ja.html）
     footer  : ja / en / なし（既定なし）
@@ -14,6 +15,9 @@
   <head>
     <meta http-equiv="content-type" content="text/html; charset=utf-8">
     <title>{{ page.title }}</title>
+    {%- if page.description %}
+    <meta name="description" content="{{ page.description | escape }}">
+    {%- endif %}
     <link rel="canonical" href="{{ page.url | absolute_url }}">
     <link href="{{ '/BL/css/main.css' | relative_url }}" rel="stylesheet" type="text/css">
     <link href="{{ '/BL/css/main.css' | relative_url }}" rel="stylesheet" type="text/css" media="print">
