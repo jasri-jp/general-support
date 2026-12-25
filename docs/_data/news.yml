@@ -1,5 +1,9 @@
 # トップページの「Latest News」（上から順に表示）
 # url は https:// から始まる外部URL、または / から始まるサイト内パス。
+- date: 2026/12/26
+  title: BL14B2 XAFS・BL46XU HAXPES の標準試料データベースが、新しい BENTEN に移りました
+  url: https://support.jasri.jp/benten/
+
 - date: 2026/9/7
   title: 2026年度第23回 SPring-8産業利用報告会の事前参加登録を締め切りました。
   url: https://www.jasri.jp/business/keihatsu/event/2026/260917.html
@@ -14,4 +18,4 @@
 
 - date: 2022/2/1
   title: BL14B2 XAFS標準試料データベースを更新しました
-  url: /BL/bl14b2/xafs/standardDB/index.html
+  url: https://support.jasri.jp/benten/
