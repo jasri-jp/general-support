@@ -156,8 +156,8 @@ GitHub の組織 [jasri-jp](https://github.com/jasri-jp) の `general-support` �
 
 ### Google 検索（Search Console）
 
-- Google Search Console には、前のアドレス `https://jasri-jp.github.io/general-support/`（URL プレフィックス）を登録してある。
-  2026-12-25 に `https://user-pages.jasri.jp/general-support/` へ移したので、新しいアドレスも登録し、sitemap.xml を送信する（**未登録**）。
+- Google Search Console に `https://user-pages.jasri.jp/general-support/`（URL プレフィックス）を登録し、sitemap.xml を送信してある（2026-12-25）。
+  前のアドレス `https://jasri-jp.github.io/general-support/` の登録も残してある。
 - `docs/google900d27b5166db347.html` は所有権の確認ファイル。消すと確認が外れるので消さない。
 - `sitemap.xml` はプラグイン jekyll-sitemap がビルドのたびに自動で作る（`https://user-pages.jasri.jp/general-support/sitemap.xml`）。
   ページを足しても手で直す必要はない。載せたくないページは、front matter に `sitemap: false` を書くか、`_config.yml` の `defaults` に足す。
