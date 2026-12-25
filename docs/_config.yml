@@ -3,10 +3,10 @@
 title: JASRI 産学総合支援室
 description: SPring-8の産業利用を支援するページです。産業利用報告会などのイベント情報も掲載
 
-# 公開URL は https://jasri-jp.github.io/general-support/ 。
+# 公開URL は https://user-pages.jasri.jp/general-support/ 。
 # url + baseurl は canonical・og:url・sitemap.xml に使う。実際に公開しているアドレスと必ずそろえる
 # （違うと Google が別のアドレスを正規とみなし、検索に載らない）。
-url: "https://jasri-jp.github.io"
+url: "https://user-pages.jasri.jp"
 # リポジトリ名と同じにする。
 baseurl: "/general-support"
 

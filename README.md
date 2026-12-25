@@ -1,7 +1,7 @@
 # general-support（旧 support.spring8.or.jp）
 
 JASRI 産学総合支援室のサイト（SPring-8 の産業利用支援）のソースです。
-公開 URL は https://jasri-jp.github.io/general-support/ です。旧 URL の support.spring8.or.jp（現行サーバー）はそのまま動かし、まだ移していないページ・フォームはそちらへリンクします。
+公開 URL は https://user-pages.jasri.jp/general-support/ です。旧 URL の support.spring8.or.jp（現行サーバー）はそのまま動かし、まだ移していないページ・フォームはそちらへリンクします。
 Jekyll で作っていて、GitHub の組織 jasri-jp のリポジトリ https://github.com/jasri-jp/general-support から GitHub Pages で公開します。
 現行サイト（PHP）から、見た目と URL を変えずに移しています。
 
@@ -12,7 +12,7 @@ README.md                     この説明
 pixi.toml, pixi.lock          手元で立ち上げるための設定（pixi run setup / serve / serve-lan / build / drive-table）
 tools/                        立ち上げ用のスクリプトと、配布ファイルの対応表を作るスクリプト（drive_table.rb）
 Gemfile                       Ruby（Bundler）で立ち上げる場合の設定
-docs/                         ← サイト本体。この中がそのまま https://jasri-jp.github.io/general-support/ になる
+docs/                         ← サイト本体。この中がそのまま https://user-pages.jasri.jp/general-support/ になる
   _config.yml                 サイト設定（url, baseurl, legacy_url, sitemap.xml の設定）
   _layouts/top.html           トップ系（Bootstrap）のレイアウト  ← 現行の header/footer の include に相当
   _layouts/legacy.html        BL系（旧デザイン）のレイアウト
@@ -144,7 +144,9 @@ docker run --rm -p 4000:4000 -v "$PWD/docs":/srv/jekyll jekyll/jekyll:3.8 jekyll
 
 ## 公開（GitHub Pages）
 
-GitHub の組織 [jasri-jp](https://github.com/jasri-jp) の `general-support` リポジトリで、`https://jasri-jp.github.io/general-support/` に公開している。
+GitHub の組織 [jasri-jp](https://github.com/jasri-jp) の `general-support` リポジトリで、`https://user-pages.jasri.jp/general-support/` に公開している。
+独自ドメイン `user-pages.jasri.jp` は、組織の入口のリポジトリ [jasri-jp.github.io](https://github.com/jasri-jp/jasri-jp.github.io) で設定している（このリポジトリでは設定しない）。
+前のアドレス `https://jasri-jp.github.io/general-support/` は、新しいアドレスへ転送される。
 
 - Settings → Pages で「Deploy from a branch」→ `main` / `/docs`。`main` に push すると数分で反映される。
 - 現行サーバー（support.spring8.or.jp）はそのまま動かし、旧 URL からの転送はしない。
@@ -154,8 +156,9 @@ GitHub の組織 [jasri-jp](https://github.com/jasri-jp) の `general-support` �
 
 ### Google 検索（Search Console）
 
-- Google Search Console に `https://jasri-jp.github.io/general-support/`（URL プレフィックス）を登録してある。
+- Google Search Console には、前のアドレス `https://jasri-jp.github.io/general-support/`（URL プレフィックス）を登録してある。
+  2026-12-25 に `https://user-pages.jasri.jp/general-support/` へ移したので、新しいアドレスも登録し、sitemap.xml を送信する（**未登録**）。
 - `docs/google900d27b5166db347.html` は所有権の確認ファイル。消すと確認が外れるので消さない。
-- `sitemap.xml` はプラグイン jekyll-sitemap がビルドのたびに自動で作る（`https://jasri-jp.github.io/general-support/sitemap.xml`）。
+- `sitemap.xml` はプラグイン jekyll-sitemap がビルドのたびに自動で作る（`https://user-pages.jasri.jp/general-support/sitemap.xml`）。
   ページを足しても手で直す必要はない。載せたくないページは、front matter に `sitemap: false` を書くか、`_config.yml` の `defaults` に足す。
 - jekyll-sitemap を足したので、手元で立ち上げている人は `pixi run setup` をもう一度実行する。
