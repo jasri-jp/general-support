@@ -25,7 +25,7 @@ docs/                         ← サイト本体。この中がそのまま htt
   _data/top_menu.yml          トップ系のメニュー
   _data/haxpes_samples.yml    HAXPES の試料一覧
   _data/drive.yml             Googleドライブに置くファイルの一覧（現行のパス → ドライブのファイルID）
-  404.html                    未移行ページへのアクセスを現行サーバーへ転送（移行期間用）
+  404.html                    ページが見つからないときの画面（トップページへのリンクを出す）
   index.html, general.html …  各ページ（URL のパスと同じ場所に置く）
   assets/, BL/, report/, new/ 各ページと画像・CSS・JS（現行と同じパス）
 ```
@@ -76,7 +76,7 @@ pixi run serve
 - `pixi run serve` で http://127.0.0.1:4000/general-support/ に表示される（公開時と同じく `baseurl` の下。http://127.0.0.1:4000/ からも転送される）。ファイルを編集・保存すると数秒で自動的に作り直される。終了は Ctrl+C。
 - ポートを変えるとき：`pixi run serve -- --port 4001`
 - `pixi run build` は `_site/` に出力するだけ。
-- 存在しないページには GitHub Pages と同じく `404.html` を返す。移行期間中は、それが現行サーバーの同じページへ転送する。
+- 存在しないページには GitHub Pages と同じく `404.html` を返す。旧サイトは所外から開けないので、そこへは転送しない。
 
 注意：
 
